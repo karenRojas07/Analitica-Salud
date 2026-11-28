@@ -44,6 +44,7 @@ def leer_url():
 def get_engine(url):
     if not url:
         return None
+    # Forzar el driver psycopg2 (el que está en requirements.txt)
     for prefijo in ("postgres://", "postgresql://"):
         if url.startswith(prefijo):
             url = "postgresql+psycopg2://" + url[len(prefijo):]

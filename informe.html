@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taller de Analítica e Inteligencia Clínica en Salud — Grupo 4</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #0b1220;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+      color: #fff;
+    }
+    header h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    header p { margin: 0; opacity: 0.92; font-size: 1.05rem; }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(255,255,255,0.18);
+      margin-top: 0.75rem;
+    }
+    main {
+      max-width: 1050px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 2rem;
+    }
+    nav.toc h2 { margin-top: 0; font-size: 1.1rem; color: var(--accent); }
+    nav.toc ul { margin: 0; padding-left: 1.2rem; columns: 2; }
+    nav.toc a { color: var(--text); text-decoration: none; }
+    nav.toc a:hover { color: var(--accent); text-decoration: underline; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 1.75rem;
+    }
+    section.grupo4 {
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 1px rgba(14, 165, 233, 0.25);
+    }
+    h2 {
+      margin-top: 0;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.5rem;
+      font-size: 1.35rem;
+    }
+    h3 { color: #f8fafc; margin-top: 1.4rem; font-size: 1.08rem; }
+    pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      color: #e2e8f0;
+    }
+    code { font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace; }
+    .result-box {
+      background: #0b1628;
+      border-left: 4px solid var(--accent-2);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+      margin: 0.75rem 0 1.25rem;
+      font-size: 0.9rem;
+    }
+    .result-box.warn { border-left-color: var(--warn); }
+    .result-box.danger { border-left-color: var(--danger); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+    th { background: var(--surface-2); color: var(--accent); }
+    .pill-ok { color: var(--accent-2); font-weight: 600; }
+    .pill-warn { color: var(--warn); font-weight: 600; }
+    .pill-danger { color: var(--danger); font-weight: 600; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 1.5rem;
+    }
+    @media (max-width: 700px) {
+      nav.toc ul { columns: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🏥 Taller de Analítica e Inteligencia Clínica en Salud</h1>
+    <p>Pautas solucionadas con código, resultados reales y conclusiones — <strong>Grupo 4</strong></p>
+    <span class="badge">PostgreSQL (Neon) · Python · Scikit-Learn · Streamlit</span>
+  </header>
+
+  <main>
+    <nav class="toc">
+      <h2>📑 Contenido del Informe</h2>
+      <ul>
+        <li><a href="#fase0">0. Configuración y Conexión a Neon</a></li>
+        <li><a href="#fase1">Fase 1: Consultas SQL y Extracción</a></li>
+        <li><a href="#fase2">Fase 2: Exploración de Datos (EDA)</a></li>
+        <li><a href="#fase3">Fase 3: Limpieza y Transformación (ETL)</a></li>
+        <li><a href="#fase4">Fase 4: Modelos Generales (1, 2 y 3)</a></li>
+        <li><a href="#grupo4">Punto 4 — Grupo 4: Tiempos de Espera</a></li>
+        <li><a href="#fase5">Fase 5: Despliegue en Streamlit (app.py)</a></li>
+        <li><a href="#conclusion">Conclusión General del Trabajo</a></li>
+      </ul>
+    </nav>
+
+    <!-- FASE 0 -->
+    <section id="fase0">
+      <h2>0. Configuración del Entorno y Conexión Segura</h2>
+      <p>Se carga la variable <code>DATABASE_URL_ESTUDIANTE</code> desde <code>.env</code> y se crea el motor de conexión con <code>SQLAlchemy</code> y <code>psycopg2</code>. <em>(Nota: en el repositorio original la celda 3 tenía código duplicado del Modelo 1 por error; fue rectificada).</em></p>
+      <pre><code>import os, warnings
+import numpy as np
+import pandas as pd
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
+
+warnings.filterwarnings("ignore")
+load_dotenv()
+
+DATABASE_URL_ESTUDIANTE = os.getenv("DATABASE_URL_ESTUDIANTE")
+assert DATABASE_URL_ESTUDIANTE, "Falta DATABASE_URL_ESTUDIANTE en el archivo .env"
+
+url = DATABASE_URL_ESTUDIANTE
+for prefijo in ("postgres://", "postgresql://"):
+    if url.startswith(prefijo):
+        url = "postgresql+psycopg2://" + url[len(prefijo):]
+        break
+
+engine = create_engine(url)</code></pre>
+    </section>
+
+    <!-- FASE 1 -->
+    <section id="fase1">
+      <h2>Fase 1: Consultas SQL y Extracción de Datos</h2>
+
+      <h3>Actividad 1.1: Conteo general de registros por tabla</h3>
+      <pre><code>tablas = ['especialidades', 'consultorios', 'medicos',
+          'pacientes', 'citas', 'historiales_clinicos']
+conteos = {}
+with engine.connect() as conn:
+    for tabla in tablas:
+        query = text(f"SELECT COUNT(*) FROM {tabla};")
+        conteos[tabla] = conn.execute(query).scalar()
+print("Conteos por tabla:", conteos)</code></pre>
+      <div class="result-box">
+        <strong>Resultado:</strong><br />
+        <code>{'especialidades': 20, 'consultorios': 30, 'medicos': 50, 'pacientes': 500, 'citas': 1000, 'historiales_clinicos': 900}</code>
+      </div>
+
+      <h3>Actividad 1.2: Extracción y consolidación de datos clínicos (JOIN)</h3>
+      <pre><code>query_master = """
+SELECT c.id_cita, c.fecha_hora, c.dias_anticipacion, c.es_telemedicina,
+       c.estado AS estado_cita, c.tiempo_espera_min, c.duracion_min, c.costo_total,
+       p.id_paciente, p.documento, p.nombres AS nombres_paciente, p.apellidos AS apellidos_paciente,
+       p.fecha_nacimiento, p.genero, p.estrato, p.imc, p.hipertension, p.diabetes,
+       p.telefono AS telefono_paciente, p.email AS email_paciente,
+       m.id_medico, m.anios_experiencia,
+       e.id_especialidad, e.nombre AS especialidad, e.tarifa_base,
+       h.id_historial, h.presion_sistolica, h.presion_diastolica,
+       h.nivel_glucosa, h.nivel_riesgo, h.diagnostico
+FROM citas c
+INNER JOIN pacientes p ON c.id_paciente = p.id_paciente
+INNER JOIN medicos m ON c.id_medico = m.id_medico
+INNER JOIN especialidades e ON m.id_especialidad = e.id_especialidad
+LEFT JOIN historiales_clinicos h ON c.id_cita = h.id_cita
+"""
+df_raw = pd.read_sql(query_master, con=engine)
+print(f"Dimensiones del dataset extraído: {df_raw.shape}")</code></pre>
+      <div class="result-box">
+        <strong>Resultado:</strong> Dimensiones del dataset extraído: <code>(1000, 31)</code>.
+      </div>
+    </section>
+
+    <!-- FASE 2 -->
+    <section id="fase2">
+      <h2>Fase 2: Exploración de Datos (EDA) y Diagnóstico de Datos Sucios</h2>
+      <h3>Actividad 2.1 y 2.2: Inconsistencias categóricas, outliers y nulos</h3>
+      <pre><code>print(df_raw['estado_cita'].value_counts(dropna=False))
+print(df_raw['genero'].value_counts(dropna=False))
+print(df_raw[['imc', 'tiempo_espera_min', 'costo_total', 'duracion_min']].describe())
+print(df_raw.isnull().sum())</code></pre>
+      <div class="result-box warn">
+        <strong>Hallazgos de calidad de datos:</strong>
+        <ul>
+          <li><code>estado_cita</code>: <code>Completada</code> (468), <code>Cancelada</code> (332), <code>completada</code> (50), <code>Canselada</code> (50, error ortográfico), <code>NaN</code> (50), <code>PENDIENTE</code> (50).</li>
+          <li><code>genero</code>: 6 variantes sucias (<code>'  M'</code>, <code>'F'</code>, <code>'masculino'</code>, <code>'M'</code>, <code>'Femenino'</code>, <code>'femenino'</code>).</li>
+          <li><code>especialidad</code>: espacios al inicio y minúsculas (ej. <code>' ginecologia'</code>, <code>'PEDIATRÍA'</code>).</li>
+          <li><code>imc</code>: mínimo <code>-5.5</code> y máximo <code>98.4</code> (valores biológicamente imposibles).</li>
+          <li><code>tiempo_espera_min</code>: 25 nulos, mínimo <code>-15</code> min y máximo <code>240</code> min.</li>
+          <li><code>fecha_nacimiento</code>: fechas inválidas como <code>1885-11-20</code> y futuras como <code>2032-05-15</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- FASE 3 -->
+    <section id="fase3">
+      <h2>Fase 3: Limpieza y Transformación (ETL)</h2>
+      <h3>Actividad 3.1 y 3.2: Normalización de texto, fechas y outliers</h3>
+      <pre><code>def limpiar_categorias(df):
+    df_clean = df.copy()
+    df_clean['especialidad'] = df_clean['especialidad'].str.strip().str.title()
+    df_clean['genero'] = (
+        df_clean['genero'].str.strip().str.upper()
+        .replace({'MASCULINO': 'M', 'FEMENINO': 'F', 'HOMBRE': 'M', 'MUJER': 'F'})
+    )
+    df_clean['estado_cita'] = (
+        df_clean['estado_cita'].str.strip().str.capitalize()
+        .replace({'Canselada': 'Cancelada'})
+    )
+    return df_clean
+
+def limpiar_outliers_y_fechas(df):
+    df_clean = df.copy()
+    df_clean['fecha_nacimiento'] = pd.to_datetime(df_clean['fecha_nacimiento'], errors='coerce')
+    df_clean['fecha_hora'] = pd.to_datetime(df_clean['fecha_hora'], errors='coerce')
+    df_clean['edad'] = ((df_clean['fecha_hora'] - df_clean['fecha_nacimiento']).dt.days / 365.25).apply(np.floor)
+    df_clean = df_clean[(df_clean['edad'] >= 0) & (df_clean['edad'] <= 110)].copy()
+
+    mediana_imc = df_clean.loc[df_clean['imc'].between(12, 60), 'imc'].median()
+    df_clean.loc[(df_clean['imc'] < 12) | (df_clean['imc'] > 60), 'imc'] = mediana_imc
+
+    mediana_espera = df_clean.loc[df_clean['tiempo_espera_min'] >= 0, 'tiempo_espera_min'].median()
+    df_clean.loc[(df_clean['tiempo_espera_min'] < 0) | (df_clean['tiempo_espera_min'].isnull()), 'tiempo_espera_min'] = mediana_espera
+    df_clean['hora_cita'] = df_clean['fecha_hora'].dt.hour
+    return df_clean</code></pre>
+      <div class="result-box">
+        <strong>Resultado:</strong> Dataset normalizado, edades absurdas filtradas, <code>imc</code> y <code>tiempo_espera_min</code> saneados y variable <code>hora_cita</code> extraída para el entrenamiento.
+      </div>
+    </section>
+
+    <!-- FASE 4 -->
+    <section id="fase4">
+      <h2>Fase 4: Modelos Generales del Taller (1, 2 y 3)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Tarea</th>
+            <th>Algoritmo</th>
+            <th>Métricas en Prueba</th>
+            <th>Archivo Exportado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Modelo 1</td>
+            <td>Cancelación de citas (Binaria)</td>
+            <td><code>RandomForestClassifier</code></td>
+            <td>Accuracy: <strong>0.66</strong> · ROC AUC: <strong>0.608</strong></td>
+            <td><code>modelo_citas.joblib</code></td>
+          </tr>
+          <tr>
+            <td>Modelo 2</td>
+            <td>Nivel de riesgo (Multiclase)</td>
+            <td><code>GradientBoostingClassifier</code></td>
+            <td>Accuracy: <strong>0.994</strong> (F1 macro: 0.99)</td>
+            <td><code>modelo_riesgo.joblib</code></td>
+          </tr>
+          <tr>
+            <td>Modelo 3</td>
+            <td>Costo total consulta (Regresión)</td>
+            <td><code>RandomForestRegressor</code></td>
+            <td>MAE: <strong>$5,832</strong> · RMSE: <strong>$8,791</strong> · R²: <strong>0.984</strong></td>
+            <td><code>modelo_costo.joblib</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- GRUPO 4 -->
+    <section id="grupo4" class="grupo4">
+      <h2>⭐ Punto 4 — Grupo 4: Optimización de Tiempos de Espera en Sala</h2>
+      <p><strong>Decisión a apoyar:</strong> reasignar consultorios o ajustar intervalos de agenda cuando se prevean congestiones en una sede.<br />
+      <strong>Regla de negocio:</strong> alerta roja si <code>tiempo_espera_min &gt; 20</code> minutos.</p>
+
+      <h3>4.1 Consulta SQL (JOIN <code>citas</code> + <code>consultorios</code> + <code>medicos</code> + <code>especialidades</code>)</h3>
+      <pre><code>query_g4 = """
+SELECT c.id_cita, c.fecha_hora, c.es_telemedicina, c.duracion_min,
+       c.tiempo_espera_min, co.sede, co.piso, m.anios_experiencia, e.nombre AS especialidad
+FROM citas c
+INNER JOIN consultorios   co ON c.id_consultorio = co.id_consultorio
+INNER JOIN medicos        m  ON c.id_medico      = m.id_medico
+INNER JOIN especialidades e  ON m.id_especialidad = e.id_especialidad
+"""
+df_g4 = pd.read_sql(query_g4, con=engine_g4)</code></pre>
+      <div class="result-box">
+        <strong>Resultado SQL:</strong> <code>(1000, 9)</code> registros. Se detectan 25 nulos en <code>tiempo_espera_min</code> y suciedad en <code>sede</code> (<code>'  Sede Centro  '</code>, <code>'sede norte '</code>, <code>'SEDE NORTE'</code>).
+      </div>
+
+      <h3>4.2 Limpieza, Feature Engineering y Filtro del Target</h3>
+      <pre><code>def preparar_g4(df):
+    d = df.copy()
+    d["sede"] = d["sede"].str.strip().str.title()
+    d["piso"] = d["piso"].astype(str).str.extract(r"(\d+)")[0].astype(int)
+    d["fecha_hora"] = pd.to_datetime(d["fecha_hora"])
+    d["hora"] = d["fecha_hora"].dt.hour
+    d["dia_semana"] = d["fecha_hora"].dt.dayofweek
+    d["franja"] = pd.cut(d["hora"], bins=[-1, 11, 17, 23],
+                         labels=["Mañana", "Tarde", "Noche"]).astype(str)
+    d["es_telemedicina"] = d["es_telemedicina"].astype(int)
+    return d
+
+d4 = preparar_g4(df_g4)
+d4 = d4[d4["tiempo_espera_min"].between(0, 120)].copy()</code></pre>
+      <div class="result-box">
+        <strong>Resultado limpieza:</strong> Se descartan (no se imputan) 25 nulos, 25 negativos y 25 extremos (&gt; 120 min, valor 240.0), quedando <strong>925 registros válidos</strong>.<br />
+        • Media global de espera: <strong>21.99 min</strong> (desviación estándar 10.10 min, rango 5–39 min).<br />
+        • <strong>54.5 %</strong> de las citas superan el umbral de 20 minutos.<br />
+        • Espera media por sede: Sede Sur (20.85 min), Sede Centro (21.85 min), Sede Norte (22.25 min), Sede Occidente (22.85 min).
+      </div>
+
+      <h3>4.3 Entrenamiento con Pipelines + GridSearchCV (5 folds) y Línea Base</h3>
+      <pre><code>FEATURES_NUM = ["piso", "hora", "dia_semana", "duracion_min", "anios_experiencia"]
+FEATURES_CAT = ["sede"]
+FEATURES_BIN = ["es_telemedicina"]
+FEATURES = FEATURES_NUM + FEATURES_CAT + FEATURES_BIN
+
+X = d4[FEATURES]
+y = d4["tiempo_espera_min"]
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+
+def preprocesador():
+    return ColumnTransformer([
+        ("num", StandardScaler(), FEATURES_NUM),
+        ("cat", OneHotEncoder(handle_unknown="ignore"), FEATURES_CAT),
+        ("bin", "passthrough", FEATURES_BIN),
+    ])</code></pre>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Mejores Hiperparámetros (CV=5)</th>
+            <th>MAE (Test)</th>
+            <th>RMSE (Test)</th>
+            <th>R² (Test)</th>
+            <th>RMSE CV5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Línea base (<code>DummyRegressor</code>)</td>
+            <td><code>strategy="mean"</code></td>
+            <td>8.617</td>
+            <td>9.858</td>
+            <td>-0.008</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td><code>Lasso</code></td>
+            <td><code>alpha=1.0</code></td>
+            <td>8.617</td>
+            <td>9.858</td>
+            <td>-0.008</td>
+            <td>10.186</td>
+          </tr>
+          <tr>
+            <td><code>SVR</code></td>
+            <td><code>C=0.1, epsilon=0.1</code></td>
+            <td>8.641</td>
+            <td>9.896</td>
+            <td>-0.016</td>
+            <td>10.189</td>
+          </tr>
+          <tr>
+            <td><strong><code>GradientBoosting</code> (Principal)</strong></td>
+            <td><code>lr=0.03, max_depth=2, n_estimators=100</code></td>
+            <td><strong>8.442</strong></td>
+            <td><strong>9.789</strong></td>
+            <td><strong>0.006</strong></td>
+            <td>10.238</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>4.4 Casos de Decisión Evaluados (Umbral &gt; 20 min)</h3>
+      <div class="result-box warn">
+        <strong>Caso A — Sede Norte, lunes 10:00, 40 min, presencial:</strong><br />
+        • Lasso: <code>22.2 min</code> → <span class="pill-danger">ALERTA ROJA</span><br />
+        • SVR: <code>22.2 min</code> → <span class="pill-danger">ALERTA ROJA</span><br />
+        • GradientBoosting: <code>19.9 min</code> → <span class="pill-warn">PRECAUCIÓN</span>
+      </div>
+      <div class="result-box danger">
+        <strong>Caso B — Sede Sur, miércoles 15:00, 15 min, telemedicina:</strong><br />
+        • Lasso: <code>22.2 min</code> → <span class="pill-danger">ALERTA ROJA</span><br />
+        • SVR: <code>22.5 min</code> → <span class="pill-danger">ALERTA ROJA</span><br />
+        • GradientBoosting: <code>23.5 min</code> → <span class="pill-danger">ALERTA ROJA</span>
+      </div>
+    </section>
+
+    <!-- FASE 5 -->
+    <section id="fase5">
+      <h2>Fase 5: Despliegue en Aplicación Web (<code>app.py</code>)</h2>
+      <p>Se implementó <code>app.py</code> en Streamlit orientado específicamente al caso del <strong>Grupo 4</strong>:</p>
+      <ul>
+        <li><strong>Pestaña 1 (🚦 Panel de simulación):</strong> permite seleccionar sede, piso, día, hora, duración, experiencia y telemedicina; compara las predicciones de Lasso, SVR y GradientBoosting; emite alertas (Verde / Precaución / Alerta Roja &gt; 20 min); grafica la curva horaria de 07:00 a 20:00 y sugiere la mejor alternativa de sede/piso.</li>
+        <li><strong>Pestaña 2 (📊 Histórico real en Neon):</strong> consulta en vivo la base PostgreSQL filtrando <code>tiempo_espera_min BETWEEN 0 AND 120</code>, normaliza los nombres de sede y muestra citas válidas, espera media y % sobre el umbral por sede.</li>
+      </ul>
+    </section>
+
+    <!-- CONCLUSION -->
+    <section id="conclusion">
+      <h2>📌 Conclusión General del Trabajo</h2>
+      <ol>
+        <li><strong>Calidad de datos y ETL:</strong> La base de datos clínica contenía suciedad intencional (espacios, errores tipográficos como <em>"Canselada"</em>, géneros inconsistentes, IMC negativos/extremos, fechas imposibles y tiempos de espera nulos o de 240 min). El pipeline de limpieza permitió recuperar datos consistentes sin inventar etiquetas en el target de espera (925 registros reales válidos).</li>
+        <li><strong>Desempeño de modelos generales vs. modelo de espera (Grupo 4):</strong> Mientras que los modelos de riesgo clínico (99.4% accuracy) y costo total (R² = 0.984) muestran relaciones fuertes en los datos, los tres modelos de tiempo de espera (<code>Lasso</code>, <code>SVR</code> y <code>GradientBoosting</code>) obtienen un <strong>R² ≈ 0</strong> (RMSE ≈ 9.8 min), prácticamente igual que la línea base de la media (~22 min).</li>
+        <li><strong>Hallazgo operativo clave (no es un fallo de código):</strong> Los datos sintéticos de <code>tiempo_espera_min</code> son prácticamente independientes de la sede, piso, hora, día, duración o experiencia del médico. Dado que el <strong>54.5 %</strong> de las citas ya superan los 20 minutos en todas las sedes por igual (~21–23 min de media), el problema es <strong>estructural y transversal</strong>, por lo que antes de reasignar consultorios se recomienda capturar variables operativas reales como <em>citas simultáneas por franja, retraso acumulado de la cita previa y ocupación efectiva de sala</em>.</li>
+        <li><strong>Rectificaciones realizadas en el repositorio:</strong> Se restauró la celda 3 de conexión a Neon en <code>taller_salud.ipynb</code>, se protegió la celda 30 para que no sobrescriba el <code>app.py</code> del Grupo 4, se creó el archivo <code>.gitignore</code> y se reconstruyó el entorno virtual <code>.venv</code> para esta máquina.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer>
+    Taller de Analítica e Inteligencia Clínica en Salud · Grupo 4 · Generado para sustentación
+  </footer>
+</body>
+</html>
